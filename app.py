@@ -56,8 +56,8 @@ if st.button("Save student result"):
     st.session_state.records[name.strip()] = marks
     st.success("Student result saved for this session")
 
+rows = []
 if st.session_state.records:
-  rows = []
   for student, student_marks in st.session_state.records.items():
     avg = average_mark(student_marks)
     rows.append({"Student": student, "Average": avg, "Classification": classify(avg), "Pass": passed(avg), "Highest": highest_mark(student_marks), "Lowest": lowest_mark(student_marks)})
